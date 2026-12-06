@@ -96,8 +96,14 @@ enum AppSettings {
         set { UserDefaults.standard.set(newValue, forKey: phoneBatteryPathKey) }
     }
 
+    /// iCloud Drive → Uvula/battery.txt; falls back to the DynamicIsland folder of older builds while a
+    /// Shortcuts automation still writes there.
     static var defaultPhoneBatteryPath: String {
-        NSHomeDirectory() + "/Library/Mobile Documents/com~apple~CloudDocs/DynamicIsland/battery.txt"
+        let iCloud = NSHomeDirectory() + "/Library/Mobile Documents/com~apple~CloudDocs/"
+        let current = iCloud + "Uvula/battery.txt"
+        let legacy = iCloud + "DynamicIsland/battery.txt"
+        let fm = FileManager.default
+        return !fm.fileExists(atPath: current) && fm.fileExists(atPath: legacy) ? legacy : current
     }
 
     // MARK: - EcoFlow

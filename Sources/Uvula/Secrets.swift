@@ -4,7 +4,7 @@ import Security
 /// The few secrets the app has to keep (EcoFlow API keys), never in `UserDefaults` and never in
 /// the repository.
 ///
-/// They live in `~/Library/Application Support/DynamicIsland/secrets.json` (dir 0700, file 0600).
+/// They live in `~/Library/Application Support/Uvula/secrets.json` (dir 0700, file 0600).
 /// Not in the login keychain: the app is self-signed without a Team ID, so macOS ties keychain
 /// access to the build's cdhash, and every update asked for the keychain password again.
 /// Secrets left in the keychain by older builds are moved to the file on first read.
@@ -20,10 +20,7 @@ enum Secrets {
     private static let lock = NSLock()
     private static var cache: [String: String]?
 
-    private static var directory: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("DynamicIsland", isDirectory: true)
-    }
+    private static var directory: URL { AppPaths.supportDirectory }
 
     private static var file: URL { directory.appendingPathComponent("secrets.json") }
 

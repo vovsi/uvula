@@ -1,7 +1,7 @@
 /* System permission prompts (follow the macOS language). */
-"NSCalendarsFullAccessUsageDescription" = "Dynamic Island показывает сегодняшние события из ваших календарей.";
-"NSCalendarsUsageDescription" = "Dynamic Island показывает сегодняшние события из ваших календарей.";
-"NSRemindersFullAccessUsageDescription" = "Dynamic Island показывает сегодняшние напоминания в блоке «Расписание».";
-"NSRemindersUsageDescription" = "Dynamic Island показывает сегодняшние напоминания в блоке «Расписание».";
-"NSLocationUsageDescription" = "Dynamic Island показывает погоду для вашего текущего местоположения.";
-"NSLocationWhenInUseUsageDescription" = "Dynamic Island показывает погоду для вашего текущего местоположения.";
+"NSCalendarsFullAccessUsageDescription" = "Uvula показывает сегодняшние события из ваших календарей.";
+"NSCalendarsUsageDescription" = "Uvula показывает сегодняшние события из ваших календарей.";
+"NSRemindersFullAccessUsageDescription" = "Uvula показывает сегодняшние напоминания в блоке «Расписание».";
+"NSRemindersUsageDescription" = "Uvula показывает сегодняшние напоминания в блоке «Расписание».";
+"NSLocationUsageDescription" = "Uvula показывает погоду для вашего текущего местоположения.";
+"NSLocationWhenInUseUsageDescription" = "Uvula показывает погоду для вашего текущего местоположения.";

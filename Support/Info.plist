@@ -10,7 +10,8 @@
         <string>ru</string>
     </array>
     <key>CFBundleExecutable</key>
-    <string>DynamicIsland</string>
+    <string>Uvula</string>
+    <!-- Kept from the "Dynamic Island" builds: privacy permissions and UserDefaults are keyed by it. -->
     <key>CFBundleIdentifier</key>
     <string>com.vovsi.DynamicIsland</string>
     <key>CFBundleInfoDictionaryVersion</key>
@@ -18,9 +19,9 @@
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleName</key>
-    <string>Dynamic Island</string>
+    <string>Uvula</string>
     <key>CFBundleDisplayName</key>
-    <string>Dynamic Island</string>
+    <string>Uvula</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -34,17 +35,17 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>Dynamic Island shows today's events from your calendars.</string>
+    <string>Uvula shows today's events from your calendars.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>Dynamic Island shows today's events from your calendars.</string>
+    <string>Uvula shows today's events from your calendars.</string>
     <key>NSRemindersFullAccessUsageDescription</key>
-    <string>Dynamic Island shows today's reminders in the Schedule block.</string>
+    <string>Uvula shows today's reminders in the Schedule block.</string>
     <key>NSRemindersUsageDescription</key>
-    <string>Dynamic Island shows today's reminders in the Schedule block.</string>
+    <string>Uvula shows today's reminders in the Schedule block.</string>
     <key>NSLocationUsageDescription</key>
-    <string>Dynamic Island shows the weather for your current location.</string>
+    <string>Uvula shows the weather for your current location.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Dynamic Island shows the weather for your current location.</string>
+    <string>Uvula shows the weather for your current location.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>DIGitCommit</key>

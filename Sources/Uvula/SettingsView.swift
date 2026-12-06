@@ -172,7 +172,7 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button(tr("Quit Dynamic Island", "Завершить Dynamic Island"), role: .destructive) {
+                Button(tr("Quit Uvula", "Завершить Uvula"), role: .destructive) {
                     NSApp.terminate(nil)
                 }
             }

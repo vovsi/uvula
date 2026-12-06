@@ -4,7 +4,7 @@ build/
 .swiftpm/
 
 # Local configs and secrets are never committed.
-# Runtime config lives in ~/Library/Application Support/DynamicIsland/config.json.
+# Runtime config lives in ~/Library/Application Support/Uvula/config.json.
 .env
 .env.*
 *.local.json

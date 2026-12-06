@@ -30,7 +30,7 @@ build)
 
     # An update must keep the signature it had; see the signing block in build.sh.
     UPDATE_BRANCH="$branch" REQUIRE_SIGNING=1 bash "$src/scripts/build.sh"
-    echo "APP_PATH=$src/build/DynamicIsland.app"
+    echo "APP_PATH=$src/build/Uvula.app"
     ;;
 
 install)
@@ -48,8 +48,8 @@ install)
     while kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
 
     # Install under the current bundle name, dropping the legacy one.
-    final="$(dirname "$target")/Dynamic Island.app"
-    staging="$(dirname "$target")/Dynamic Island.updating.app"
+    final="$(dirname "$target")/Uvula.app"
+    staging="$(dirname "$target")/Uvula.updating.app"
     rm -rf "$staging"
     ditto "$new_app" "$staging"
     rm -rf "$target" "$final"

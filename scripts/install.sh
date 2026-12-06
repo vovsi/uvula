@@ -11,13 +11,15 @@ if [ ! -w "$DEST" ]; then
 fi
 mkdir -p "$DEST"
 
-TARGET="$DEST/Dynamic Island.app"
+TARGET="$DEST/Uvula.app"
 
+# DynamicIsland: the process and bundle names from before the rename.
+pkill -x Uvula 2>/dev/null || true
 pkill -x DynamicIsland 2>/dev/null || true
-while pgrep -x DynamicIsland >/dev/null; do sleep 0.2; done
+while pgrep -x Uvula >/dev/null || pgrep -x DynamicIsland >/dev/null; do sleep 0.2; done
 
-rm -rf "$TARGET" "$DEST/DynamicIsland.app"
-ditto "$ROOT/build/DynamicIsland.app" "$TARGET"
+rm -rf "$TARGET" "$DEST/Dynamic Island.app" "$DEST/DynamicIsland.app"
+ditto "$ROOT/build/Uvula.app" "$TARGET"
 open "$TARGET"
 
 echo "Installed to $TARGET"

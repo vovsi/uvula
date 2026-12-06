@@ -1,6 +1,6 @@
-# Dynamic Island for macOS
+# Uvula
 
-Turns the MacBook notch into an iPhone‑style Dynamic Island. Click the notch to expand it: weather, today's events, today's schedule (Google account calendars) and a settings button; click outside (or move the cursor away) to collapse. Right‑click the island for quick actions. The app has no Dock icon and no menu bar item.
+Uvula turns the MacBook notch into a live island. Click the notch to expand it: weather, today's events, today's schedule (Google account calendars) and a settings button; click outside (or move the cursor away) to collapse. Right‑click the island for quick actions. The app has no Dock icon and no menu bar item.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Turns the MacBook notch into an iPhone‑style Dynamic Island. Click the notch t
 ./scripts/install.sh
 ```
 
-Builds `build/DynamicIsland.app`, installs it as `Dynamic Island.app` to `/Applications` (or `~/Applications`) and launches it. Build only: `./scripts/build.sh`. App icon: `Support/AppIcon.icns`, regenerate with `./scripts/make-icon.sh` (source: `scripts/make-icon.swift`).
+Builds `build/Uvula.app`, installs it as `Uvula.app` to `/Applications` (or `~/Applications`) and launches it. Build only: `./scripts/build.sh`. App icon: `Support/AppIcon.icns`, regenerate with `./scripts/make-icon.sh` (source: `scripts/make-icon.swift`).
 
 ## Calendars
 
@@ -42,7 +42,7 @@ When a device drops to the threshold (Settings → Device Battery, 20% by defaul
 
 macOS exposes no iPhone battery level to third-party apps, so the phone has to send it. Settings → Device Battery → **Show the iPhone level from a Shortcuts file**, then:
 
-1. **Create Folder** makes `~/Library/Mobile Documents/com~apple~CloudDocs/DynamicIsland/` (iCloud Drive → DynamicIsland).
+1. **Create Folder** makes `~/Library/Mobile Documents/com~apple~CloudDocs/Uvula/` (iCloud Drive → Uvula).
 2. On the iPhone: Shortcuts → **Automation** → e.g. *Battery Level* (changes) or *Time of Day* (hourly) → **Get Battery Level** → **Save File** into that folder as `battery.txt`, "Overwrite If File Exists" on and "Ask Where to Save" off. The file holds just the number.
 3. Back in Settings, **Choose…** the file once (that also grants the app access to it).
 
@@ -56,25 +56,25 @@ The charge of an EcoFlow station (DELTA 2 and the rest) is read from the EcoFlow
 2. Settings → EcoFlow → **Show the charge of an EcoFlow power station**, pick the region of that account (Europe or Global — a key from the other region is rejected with error 8513), paste both keys.
 3. **Find** lists the stations on the account; pick one and **Save**.
 
-The keys are kept in `~/Library/Application Support/DynamicIsland/secrets.json` (`0600`), never in `UserDefaults` or in the repository. The station is polled every 5 minutes (`GET /iot-open/sign/device/quota/all`, signed with HMAC-SHA256); the level is `bms_emsStatus.lcdShowSoc`, with the BMS values as a fallback.
+The keys are kept in `~/Library/Application Support/Uvula/secrets.json` (`0600`), never in `UserDefaults` or in the repository. The station is polled every 5 minutes (`GET /iot-open/sign/device/quota/all`, signed with HMAC-SHA256); the level is `bms_emsStatus.lcdShowSoc`, with the BMS values as a fallback.
 
 ## Local config and secrets
 
-Never commit configs or secrets. Preferences live in `UserDefaults`; anything sensitive goes to `~/Library/Application Support/DynamicIsland/` (directory `0700`, files `0600`) or the Keychain.
+Never commit configs or secrets. Preferences live in `UserDefaults`; anything sensitive goes to `~/Library/Application Support/Uvula/` (directory `0700`, files `0600`) or the Keychain.
 
 ## Updates
 
-Settings → Updates → **Check for Updates** compares the commit the app was built from with the tip of `main` on `origin`. If a newer commit is pushed, **Update & Restart** clones/fetches the repo into `~/Library/Application Support/DynamicIsland/source`, builds it, replaces the installed app and relaunches it. Your working copy is never touched. Installer log: `~/Library/Application Support/DynamicIsland/update.log`.
+Settings → Updates → **Check for Updates** compares the commit the app was built from with the tip of `main` on `origin`. If a newer commit is pushed, **Update & Restart** clones/fetches the repo into `~/Library/Application Support/Uvula/source`, builds it, replaces the installed app and relaunches it. Your working copy is never touched. Installer log: `~/Library/Application Support/Uvula/update.log`.
 
 ## Layout
 
-- `Sources/DynamicIsland/IslandController.swift` — panel above the menu bar, mouse tracking, expand/collapse.
-- `Sources/DynamicIsland/NotchShape.swift` — animatable notch silhouette.
-- `Sources/DynamicIsland/DashboardView.swift` — expanded island: events, schedule, settings button.
-- `Sources/DynamicIsland/CalendarStore.swift` — background refresh, split into Events / Schedule.
-- `Sources/DynamicIsland/MacCalendarSource.swift` — EventKit.
-- `Sources/DynamicIsland/WeatherStore.swift`, `WeatherView.swift` — Open-Meteo weather and the weather block.
-- `Sources/DynamicIsland/DeviceBatteryStore.swift`, `DeviceBattery.swift`, `DeviceBatteryView.swift` — accessory, iPhone and power-station battery levels, badges and the low-battery alert.
-- `Sources/DynamicIsland/EcoFlowClient.swift`, `EcoFlowService.swift`, `EcoFlowSettingsView.swift`, `Secrets.swift` — signed EcoFlow cloud calls, the cached reading and its settings.
-- `Sources/DynamicIsland/UpdateManager.swift`, `scripts/self-update.sh` — git‑based updater.
-- `Sources/DynamicIsland/SettingsView.swift` — settings window.
+- `Sources/Uvula/IslandController.swift` — panel above the menu bar, mouse tracking, expand/collapse.
+- `Sources/Uvula/NotchShape.swift` — animatable notch silhouette.
+- `Sources/Uvula/DashboardView.swift` — expanded island: events, schedule, settings button.
+- `Sources/Uvula/CalendarStore.swift` — background refresh, split into Events / Schedule.
+- `Sources/Uvula/MacCalendarSource.swift` — EventKit.
+- `Sources/Uvula/WeatherStore.swift`, `WeatherView.swift` — Open-Meteo weather and the weather block.
+- `Sources/Uvula/DeviceBatteryStore.swift`, `DeviceBattery.swift`, `DeviceBatteryView.swift` — accessory, iPhone and power-station battery levels, badges and the low-battery alert.
+- `Sources/Uvula/EcoFlowClient.swift`, `EcoFlowService.swift`, `EcoFlowSettingsView.swift`, `Secrets.swift` — signed EcoFlow cloud calls, the cached reading and its settings.
+- `Sources/Uvula/UpdateManager.swift`, `scripts/self-update.sh` — git‑based updater.
+- `Sources/Uvula/SettingsView.swift` — settings window.

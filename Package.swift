@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "DynamicIsland",
+    name: "Uvula",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "DynamicIsland",
-            path: "Sources/DynamicIsland"
+            name: "Uvula",
+            path: "Sources/Uvula"
         )
     ]
 )

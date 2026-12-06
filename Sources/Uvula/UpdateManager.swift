@@ -51,8 +51,7 @@ final class UpdateManager: ObservableObject {
 
     /// Managed clone used for building updates, so the user's working copy is never touched.
     private var sourceDirectory: URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("DynamicIsland/source", isDirectory: true)
+        AppPaths.supportDirectory.appendingPathComponent("source", isDirectory: true)
     }
 
     // MARK: - Checking

@@ -3,7 +3,7 @@
 # build.sh signs with it, so rebuilt apps keep macOS privacy permissions (Calendar, Location…).
 set -euo pipefail
 
-NAME="${SIGN_IDENTITY:-DynamicIsland Local}"
+NAME="${SIGN_IDENTITY:-Uvula Local}"
 KEYCHAIN="${KEYCHAIN:-$HOME/Library/Keychains/login.keychain-db}"
 
 if security find-identity -p codesigning "$KEYCHAIN" 2>/dev/null | grep -qF "\"$NAME\""; then

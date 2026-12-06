@@ -75,7 +75,7 @@ struct IslandRootView: View {
             Button(tr("Settings…", "Настройки…")) { viewModel.onOpenSettings() }
             Button(tr("Check for Updates", "Проверить обновления")) { Task { await UpdateManager.shared.check() } }
             Divider()
-            Button(tr("Quit Dynamic Island", "Завершить Dynamic Island")) { NSApp.terminate(nil) }
+            Button(tr("Quit Uvula", "Завершить Uvula")) { NSApp.terminate(nil) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)

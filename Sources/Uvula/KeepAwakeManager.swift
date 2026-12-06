@@ -16,7 +16,7 @@ final class KeepAwakeManager: ObservableObject {
     private var timer: Timer?
 
     private static let endDateKey = "keepAwakeUntil"
-    private static let assertionName = "Dynamic Island: keep awake" as CFString
+    private static let assertionName = "Uvula: keep awake" as CFString
 
     var isActive: Bool { endDate != nil }
 

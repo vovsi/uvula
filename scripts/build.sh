@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Builds build/DynamicIsland.app from the current checkout.
+# Builds build/Uvula.app from the current checkout.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-APP_NAME="DynamicIsland"
+APP_NAME="Uvula"
 CONFIG="${CONFIG:-release}"
 BRANCH="${UPDATE_BRANCH:-main}"
 
@@ -39,7 +39,14 @@ sed \
 # across rebuilds; ad-hoc signatures change with every build and reset both. REQUIRE_SIGNING=1
 # (set by the in-app updater) turns the fallback into a failure, so an update never silently
 # downgrades a working install and starts asking for permissions and passwords again.
-SIGN_IDENTITY="${SIGN_IDENTITY:-DynamicIsland Local}"
+# "DynamicIsland Local" is the identity's name from before the rename; switching to a new one
+# would reset the permissions, so it is used while it is the only one.
+if [ -z "${SIGN_IDENTITY:-}" ]; then
+    SIGN_IDENTITY="Uvula Local"
+    if ! security find-identity -p codesigning 2>/dev/null | grep -qF "\"$SIGN_IDENTITY\""; then
+        SIGN_IDENTITY="DynamicIsland Local"
+    fi
+fi
 if security find-identity -p codesigning 2>/dev/null | grep -qF "\"$SIGN_IDENTITY\""; then
     codesign --force --sign "$SIGN_IDENTITY" "$APP" >/dev/null
 elif [ "${REQUIRE_SIGNING:-0}" = "1" ]; then
@@ -49,6 +56,13 @@ elif [ "${REQUIRE_SIGNING:-0}" = "1" ]; then
 else
     echo "warning: signing identity '$SIGN_IDENTITY' not found, using ad-hoc signature (permissions reset on update)" >&2
     codesign --force --sign - "$APP" >/dev/null
+fi
+
+# Builds installed as "Dynamic Island" run their own copy of self-update.sh, which expects
+# build/DynamicIsland.app; give them one so they can update to this name.
+if [ "${REQUIRE_SIGNING:-0}" = "1" ]; then
+    rm -rf "$ROOT/build/DynamicIsland.app"
+    ditto "$APP" "$ROOT/build/DynamicIsland.app"
 fi
 
 echo "Built $APP (commit ${COMMIT:0:7})"
