@@ -68,14 +68,23 @@ struct DashboardView: View {
                     .padding(.vertical, -cardSpacing / 2)
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     HStack(alignment: .top, spacing: cardSpacing) {
-                        EventsCard(store: store, now: context.date, onOpenSettings: onOpenSettings)
+                        // The forecast takes the Events card's place instead of covering it.
+                        ZStack {
+                            if isWeatherExpanded {
+                                WeatherForecastPanel(weather: weather, onToggle: onWeatherToggle)
+                                    .reportsWeatherFrame()
+                                    .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
+                            } else {
+                                EventsCard(store: store, now: context.date, onOpenSettings: onOpenSettings)
+                                    .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
+                            }
+                        }
                         ScheduleCard(store: store, now: context.date, onOpenSettings: onOpenSettings)
                     }
                 }
             }
 
-            // Pill stays left of the notch; the forecast covers the Events card below the notch
-            // (never under the camera housing, which screenshots do not show).
+            // Pill stays left of the notch; tapping it swaps the Events card for the forecast.
             HStack(spacing: badgeGap) {
                 WeatherPill(
                     weather: weather,
@@ -91,15 +100,6 @@ struct DashboardView: View {
             }
             .frame(height: weatherHeight)
             .padding(.top, (rowBandHeight - weatherHeight) / 2)
-
-            if isWeatherExpanded {
-                WeatherForecastPanel(weather: WeatherStore.shared, onToggle: onWeatherToggle)
-                    .frame(width: (islandWidth - 2 * horizontalInset - cardSpacing) / 2)
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .reportsWeatherFrame()
-                    .padding(.top, rowBandHeight + cardSpacing)
-                    .transition(.scale(scale: 0.92, anchor: .topLeading).combined(with: .opacity))
-            }
 
             if isKeepAwakePickerOpen {
                 KeepAwakePicker(manager: keepAwake, onClose: onKeepAwakePickerToggle)

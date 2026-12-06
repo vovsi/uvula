@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Small weather pill beside the notch (always visible); tapping it opens `WeatherForecastPanel` below.
+/// Small weather pill beside the notch (always visible); tapping it swaps the Events card for `WeatherForecastPanel`.
 struct WeatherPill: View {
     @ObservedObject var weather: WeatherStore
     let isActive: Bool
@@ -111,10 +111,7 @@ struct WeatherForecastPanel: View {
     var body: some View {
         expanded
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .islandFloatingSurface(
-                cornerRadius: 16, fillWhite: 0.12,
-                shadowOpacity: 0.6, shadowRadius: 14, shadowY: 6, strokeOpacity: 0.08
-            )
+            .islandCardSurface(cornerRadius: 16)
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .onTapGesture(perform: onToggle)
     }
