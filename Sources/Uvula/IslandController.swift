@@ -79,6 +79,7 @@ final class IslandController {
         startGeometryWatch()
         startEventAlerts()
         startBatteryAlerts()
+        startMorningProgress()
 
         NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification,
@@ -294,6 +295,26 @@ final class IslandController {
         guard let current = viewModel.batteryAlert else { return }
         dismissedBatteryIDs.insert(current.id)
         updateBatteryAlert()
+    }
+
+    // MARK: - Morning News progress
+
+    private func startMorningProgress() {
+        MorningProgressStore.shared.$progress
+            .receive(on: RunLoop.main)
+            .sink { [weak self] progress in MainActor.assumeIsolated { self?.updateMorningProgress(progress) } }
+            .store(in: &cancellables)
+    }
+
+    /// Showing or hiding the bar resizes the island, so that is animated; a new reading just updates it.
+    private func updateMorningProgress(_ progress: MorningProgress?) {
+        guard viewModel.morningProgress != progress else { return }
+        if (viewModel.morningProgress == nil) != (progress == nil) {
+            withAnimation(alertAnimation) { viewModel.morningProgress = progress }
+            handleMouseMove()
+        } else {
+            viewModel.morningProgress = progress
+        }
     }
 
     // MARK: - Mouse tracking

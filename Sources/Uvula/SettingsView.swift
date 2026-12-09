@@ -108,6 +108,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.languageKey) private var language = AppLanguage.system.rawValue
     @AppStorage(AppSettings.topRowScaleKey) private var topRowScale = AppSettings.defaultTopRowScale
     @AppStorage(AppSettings.islandThemeKey) private var islandTheme = IslandTheme.dark.rawValue
+    @AppStorage(AppSettings.morningProgressPathKey) private var morningProgressPath = ""
 
     @StateObject private var state = SettingsState()
 
@@ -117,6 +118,7 @@ struct SettingsView: View {
             case .general:
                 generalSection
                 topRowSection
+                morningNewsSection
                 quitSection
             case .calendar:
                 calendarSections
@@ -291,6 +293,47 @@ struct SettingsView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    // MARK: - Morning News
+
+    private var morningNewsSection: some View {
+        Section(tr("Morning News", "Morning News")) {
+            LabeledContent(tr("Progress file", "Файл прогресса")) {
+                HStack(spacing: 8) {
+                    Text(morningProgressPath.isEmpty ? tr("Not set", "Не задан") : URL(fileURLWithPath: morningProgressPath).lastPathComponent)
+                        .lineLimit(1)
+                        .truncationMode(.head)
+                        .foregroundStyle(morningProgressPath.isEmpty ? .secondary : .primary)
+                        .help(morningProgressPath)
+                    Button(tr("Choose…", "Выбрать…"), action: chooseMorningProgressFile)
+                    if !morningProgressPath.isEmpty {
+                        Button(tr("Clear", "Очистить")) { morningProgressPath = "" }
+                    }
+                }
+            }
+            Text(tr(
+                "While a run is on, a thin bar shows under the collapsed notch and a row at the bottom of the expanded island. The service announces a run with POST http://host.docker.internal:\(AppSettings.webhookPort)\(WebhookServer.morningStartedPath) (from the Mac itself: 127.0.0.1).",
+                "Пока идёт запуск, под свёрнутым вырезом видна тонкая полоса, а внизу раскрытого острова — строка с прогрессом. Сервис сообщает о запуске запросом POST http://host.docker.internal:\(AppSettings.webhookPort)\(WebhookServer.morningStartedPath) (с самого Mac — 127.0.0.1)."
+            ))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .textSelection(.enabled)
+        }
+    }
+
+    private func chooseMorningProgressFile() {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.allowedContentTypes = [.json]
+        if !morningProgressPath.isEmpty {
+            panel.directoryURL = URL(fileURLWithPath: morningProgressPath).deletingLastPathComponent()
+        }
+        panel.message = tr("Choose morning_progress.json of the Morning News service.", "Выберите morning_progress.json сервиса Morning News.")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        morningProgressPath = url.path
     }
 
     // MARK: - Devices

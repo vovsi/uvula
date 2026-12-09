@@ -32,6 +32,7 @@ struct IslandRootView: View {
                         updateAvailable: updates.isUpdateAvailable,
                         isWeatherExpanded: viewModel.isWeatherExpanded,
                         isKeepAwakePickerOpen: viewModel.isKeepAwakePickerOpen,
+                        morningProgress: viewModel.morningProgress,
                         onOpenSettings: viewModel.onOpenSettings,
                         onWeatherToggle: viewModel.onWeatherToggle,
                         onKeepAwakePickerToggle: viewModel.onKeepAwakePickerToggle,
@@ -60,6 +61,11 @@ struct IslandRootView: View {
                         onDismiss: viewModel.onDismissBatteryAlert
                     )
                         .frame(height: viewModel.notch.size.height)
+                        .transition(.opacity)
+                }
+
+                if !viewModel.isExpanded, let progress = viewModel.morningProgress {
+                    MorningProgressStrip(progress: progress, inset: viewModel.bottomRadius + 2)
                         .transition(.opacity)
                 }
             }

@@ -22,6 +22,8 @@ final class IslandViewModel: ObservableObject {
     @Published var eventAlertMeetURL: URL?
     /// Accessory that is low on battery and not charging: shown beside the collapsed notch until it charges.
     @Published var batteryAlert: DeviceBattery?
+    /// Morning News run in progress: a thin bar under the collapsed notch, a row at the bottom when expanded.
+    @Published var morningProgress: MorningProgress?
 
     /// Weather block frame in the island's coordinate space (top-left origin).
     var weatherFrame: CGRect = .zero
@@ -48,6 +50,10 @@ final class IslandViewModel: ObservableObject {
     /// Corner radius of the expanded island, and the inset its content keeps from the edges.
     static let expandedTopRadius: CGFloat = 14
     static let expandedInset: CGFloat = expandedTopRadius + 18
+    /// Band added under the collapsed notch for the Morning News bar.
+    static let progressStripHeight: CGFloat = 7
+    /// Height of the expanded island's Morning News row, with the gap above it.
+    static let progressRowHeight: CGFloat = 32
     /// Gap between battery badges, as a share of their size.
     static let badgeSpacingRatio: CGFloat = 0.22
 
@@ -106,18 +112,23 @@ final class IslandViewModel: ObservableObject {
         CGSize(
             width: expandedWidth,
             height: topRowBandHeight + Self.expandedContentHeight + (isWeatherExpanded ? Self.weatherExtraHeight : 0)
+                + (morningProgress != nil ? Self.progressRowHeight : 0)
         )
     }
 
     /// Largest island size; the panel is laid out for it once.
     var maxExpandedSize: CGSize {
-        CGSize(width: expandedWidth, height: topRowBandHeight + Self.expandedContentHeight + Self.weatherExtraHeight)
+        CGSize(
+            width: expandedWidth,
+            height: topRowBandHeight + Self.expandedContentHeight + Self.weatherExtraHeight + Self.progressRowHeight
+        )
     }
 
     var collapsedSize: CGSize {
         var alert = (hasEventAlert || batteryAlert != nil) ? 2 * Self.alertSideWidth : 0
         if showsMeetButton { alert += 2 * Self.meetExtraSideWidth }
-        return CGSize(width: notch.size.width + 2 * 6 + alert, height: notch.size.height)
+        let strip = morningProgress != nil ? Self.progressStripHeight : 0
+        return CGSize(width: notch.size.width + 2 * 6 + alert, height: notch.size.height + strip)
     }
 
     /// Current island size, including the concave top "ears".

@@ -20,6 +20,8 @@ enum AppSettings {
     static let powerSavingKey = "powerSaving"
     static let meetAccountKey = "meetAccountEmail"
     static let islandThemeKey = "islandTheme"
+    static let morningProgressPathKey = "morningProgressPath"
+    static let webhookPortKey = "webhookPort"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -104,6 +106,18 @@ enum AppSettings {
         let legacy = iCloud + "DynamicIsland/battery.txt"
         let fm = FileManager.default
         return !fm.fileExists(atPath: current) && fm.fileExists(atPath: legacy) ? legacy : current
+    }
+
+    /// Progress file of the Morning News service (`data/morning_progress.json`); empty — not shown.
+    static var morningProgressPath: String {
+        get { (UserDefaults.standard.string(forKey: morningProgressPathKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+        set { UserDefaults.standard.set(newValue, forKey: morningProgressPathKey) }
+    }
+
+    /// Loopback port of the local webhook (`WebhookServer`).
+    static var webhookPort: UInt16 {
+        let stored = UserDefaults.standard.integer(forKey: webhookPortKey)
+        return (1...Int(UInt16.max)).contains(stored) ? UInt16(stored) : WebhookServer.defaultPort
     }
 
     // MARK: - EcoFlow

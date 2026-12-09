@@ -8,6 +8,7 @@ struct DashboardView: View {
     let updateAvailable: Bool
     let isWeatherExpanded: Bool
     let isKeepAwakePickerOpen: Bool
+    let morningProgress: MorningProgress?
     let onOpenSettings: () -> Void
     let onWeatherToggle: () -> Void
     let onKeepAwakePickerToggle: () -> Void
@@ -81,6 +82,10 @@ struct DashboardView: View {
                         }
                         ScheduleCard(store: store, now: context.date, onOpenSettings: onOpenSettings)
                     }
+                }
+                if let morningProgress {
+                    MorningProgressRow(progress: morningProgress)
+                        .transition(.opacity)
                 }
             }
 

@@ -62,6 +62,15 @@ The charge of an EcoFlow station (DELTA 2 and the rest) is read from the EcoFlow
 
 The keys are kept in `~/Library/Application Support/Uvula/secrets.json` (`0600`), never in `UserDefaults` or in the repository. The station is polled every 5 minutes (`GET /iot-open/sign/device/quota/all`, signed with HMAC-SHA256); the level is `bms_emsStatus.lcdShowSoc`, with the BMS values as a fallback.
 
+## Morning News progress
+
+While a run of the Morning News service is on, a thin bar shows under the collapsed notch and a row with the step, ETA and percent at the bottom of the expanded island.
+
+1. Settings → General → Morning News → **Choose…** the service's `data/morning_progress.json`.
+2. The service announces a run with `POST http://host.docker.internal:47813/morning-news/started` (from the Mac itself: `127.0.0.1`). An optional JSON body `{"progress_file": "<path on the Mac>"}` replaces the file set in Settings.
+
+After that call the file is read every second until the run ends; otherwise it is only looked at every 30 s, in case a call was missed. The webhook listens on the loopback interface only; the port can be changed with `defaults write com.vovsi.DynamicIsland webhookPort <port>`.
+
 ## Local config and secrets
 
 Never commit configs or secrets. Preferences live in `UserDefaults`; anything sensitive goes to `~/Library/Application Support/Uvula/` (directory `0700`, files `0600`) or the Keychain.
@@ -80,5 +89,6 @@ Settings → Updates → **Check for Updates** compares the commit the app was b
 - `Sources/Uvula/WeatherStore.swift`, `WeatherView.swift` — Open-Meteo weather and the weather block.
 - `Sources/Uvula/DeviceBatteryStore.swift`, `DeviceBattery.swift`, `DeviceBatteryView.swift` — accessory, iPhone and power-station battery levels, badges and the low-battery alert.
 - `Sources/Uvula/EcoFlowClient.swift`, `EcoFlowService.swift`, `EcoFlowSettingsView.swift`, `Secrets.swift` — signed EcoFlow cloud calls, the cached reading and its settings.
+- `Sources/Uvula/MorningProgressStore.swift`, `MorningProgressView.swift`, `WebhookServer.swift` — Morning News run progress, its bars and the local webhook.
 - `Sources/Uvula/UpdateManager.swift`, `scripts/self-update.sh` — git‑based updater.
 - `Sources/Uvula/SettingsView.swift` — settings window.

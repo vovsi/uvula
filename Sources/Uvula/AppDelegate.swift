@@ -14,6 +14,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DeviceBatteryStore.shared.start()
         CalendarStore.shared.start()
         WeatherStore.shared.start()
+        MorningProgressStore.shared.start()
+        WebhookServer.shared.start()
         KeepAwakeManager.shared.start()
         UpdateManager.shared.startAutoCheck()
     }
