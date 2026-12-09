@@ -130,8 +130,8 @@ final class MorningProgressStore: ObservableObject {
         if let progressFile, !progressFile.isEmpty,
            FileManager.default.fileExists(atPath: (progressFile as NSString).expandingTildeInPath) {
             AppSettings.morningProgressPath = progressFile
-            pathMayHaveChanged()
         }
+        pathMayHaveChanged()
         guard !watchedPath.isEmpty else { return }
         fastUntil = Date().addingTimeInterval(Self.startGrace)
         lastModified = nil
@@ -167,6 +167,11 @@ final class MorningProgressStore: ObservableObject {
     }
 
     private func poll() {
+        // A path written from outside (`defaults write`) posts no change notification in this process.
+        guard AppSettings.morningProgressPath == watchedPath else {
+            pathMayHaveChanged()
+            return
+        }
         defer {
             let fast = progress?.state == .running || (fastUntil.map { $0 > Date() } ?? false)
             schedulePoll(interval: fast ? Self.runningPollInterval : Self.idlePollInterval)
