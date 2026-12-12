@@ -17,7 +17,6 @@ struct DashboardView: View {
     @ObservedObject private var store = CalendarStore.shared
     @ObservedObject private var keepAwake = KeepAwakeManager.shared
     @ObservedObject private var keyboardLock = KeyboardLockManager.shared
-    @ObservedObject private var drives = ExternalDriveStore.shared
     @ObservedObject private var batteries = DeviceBatteryStore.shared
     @ObservedObject private var weather = WeatherStore.shared
     /// Redraws the row as soon as the slider in Settings moves.
@@ -126,9 +125,6 @@ struct DashboardView: View {
     private var header: some View {
         HStack(spacing: badgeGap * 0.75) {
             Spacer(minLength: 0)
-            ForEach(drives.drives.prefix(2)) { drive in
-                ejectButton(drive)
-            }
             Button(action: keyboardLock.toggle) {
                 TouchpadIcon(color: keyboardLock.isLocked ? .orange : .white.opacity(0.75))
                     .frame(width: headerButtonSize * 0.54, height: headerButtonSize * 0.46)
@@ -174,31 +170,6 @@ struct DashboardView: View {
         }
         .frame(height: rowBandHeight)
         .zIndex(1) // hint bubbles hang over the cards below
-    }
-
-    /// Ejects an external disk without opening Finder; turns red with the reason when the disk is busy.
-    private func ejectButton(_ drive: ExternalDrive) -> some View {
-        let isEjecting = drives.ejecting == drive.url
-        let error = drives.errors[drive.url]
-        return Button { drives.eject(drive) } label: {
-            Group {
-                if isEjecting {
-                    ProgressView()
-                        .controlSize(.small)
-                        .scaleEffect(headerButtonSize / 40)
-                        .tint(.white)
-                } else {
-                    Image(systemName: "eject.fill")
-                        .font(.system(size: headerButtonSize * 0.42, weight: .semibold))
-                        .foregroundStyle(error != nil ? Color.red : .white.opacity(0.75))
-                }
-            }
-            .frame(width: headerButtonSize, height: headerButtonSize)
-            .background(Circle().fill(.white.opacity(0.1)))
-        }
-        .buttonStyle(.plain)
-        .disabled(drives.ejecting != nil)
-        .hoverHint(error ?? tr("Eject “\(drive.name)”", "Извлечь «\(drive.name)»"))
     }
 }
 

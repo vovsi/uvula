@@ -22,8 +22,6 @@ enum AppSettings {
     static let islandThemeKey = "islandTheme"
     static let morningProgressPathKey = "morningProgressPath"
     static let webhookPortKey = "webhookPort"
-    static let ejectVolumeKey = "ejectCommandVolume"
-    static let ejectCommandKey = "ejectCommand"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -114,16 +112,6 @@ enum AppSettings {
     static var morningProgressPath: String {
         get { (UserDefaults.standard.string(forKey: morningProgressPathKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
         set { UserDefaults.standard.set(newValue, forKey: morningProgressPathKey) }
-    }
-
-    /// Volume (path like /Volumes/Name, or just its name) whose eject button runs `ejectCommand` instead.
-    static var ejectVolume: String {
-        (UserDefaults.standard.string(forKey: ejectVolumeKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    /// Shell command that stops whatever uses `ejectVolume` and ejects it; empty — plain eject.
-    static var ejectCommand: String {
-        (UserDefaults.standard.string(forKey: ejectCommandKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// Loopback port of the local webhook (`WebhookServer`).
