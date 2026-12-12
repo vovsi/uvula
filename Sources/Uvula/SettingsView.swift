@@ -109,6 +109,8 @@ struct SettingsView: View {
     @AppStorage(AppSettings.topRowScaleKey) private var topRowScale = AppSettings.defaultTopRowScale
     @AppStorage(AppSettings.islandThemeKey) private var islandTheme = IslandTheme.dark.rawValue
     @AppStorage(AppSettings.morningProgressPathKey) private var morningProgressPath = ""
+    @AppStorage(AppSettings.ejectVolumeKey) private var ejectVolume = ""
+    @AppStorage(AppSettings.ejectCommandKey) private var ejectCommand = ""
 
     @StateObject private var state = SettingsState()
 
@@ -127,6 +129,7 @@ struct SettingsView: View {
             case .devices:
                 batterySection
                 EcoFlowSettingsSection(batteries: batteries)
+                ejectSection
             case .weather:
                 weatherSection
             case .updates:
@@ -334,6 +337,21 @@ struct SettingsView: View {
         panel.message = tr("Choose morning_progress.json of the Morning News service.", "Выберите morning_progress.json сервиса Morning News.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         morningProgressPath = url.path
+    }
+
+    // MARK: - Disk eject
+
+    private var ejectSection: some View {
+        Section(tr("Disk Eject", "Извлечение диска")) {
+            TextField(tr("Disk", "Диск"), text: $ejectVolume, prompt: Text("/Volumes/…"))
+            TextField(tr("Command", "Команда"), text: $ejectCommand, prompt: Text(tr("Plain eject", "Обычное извлечение")))
+            Text(tr(
+                "The island's eject button runs this command for this disk instead of a plain eject — e.g. a script that stops the containers using it. If the disk is still mounted after the command succeeds, it is ejected as usual.",
+                "Для этого диска кнопка извлечения на острове вместо обычного извлечения запускает команду — например, скрипт, который останавливает использующие диск контейнеры. Если после успешной команды диск ещё смонтирован, он извлекается как обычно."
+            ))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
     }
 
     // MARK: - Devices
