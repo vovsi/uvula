@@ -4,6 +4,10 @@
 
 # Uvula
 
+<p align="center">
+  <img src="docs/preview.jpg" width="900" alt="Uvula expanded island on a MacBook: weather, device battery levels, events and schedule">
+</p>
+
 Uvula turns the MacBook notch into a live island. Click the notch to expand it: weather, today's events, today's schedule (Google account calendars) and a settings button; click outside (or move the cursor away) to collapse. Right‑click the island for quick actions. The app has no Dock icon and no menu bar item.
 
 ## Requirements
